@@ -26,8 +26,8 @@ module.exports = (conf, srcGlob) => {
             // If conf.minify == true, generate compressed style without sourcemap
             gulpIf(
               conf.minify,
-              `sass --load-path=node_modules/ scss:${conf.distPath}/css fonts:${conf.distPath}/fonts libs:${conf.distPath}/libs --style compressed --no-source-map`,
-              `sass --load-path=node_modules/ scss:${conf.distPath}/css fonts:${conf.distPath}/fonts libs:${conf.distPath}/libs --no-source-map`
+              `sass --load-path=node_modules/ "scss:${conf.distPath}/css" "fonts:${conf.distPath}/fonts" "libs:${conf.distPath}/libs" --style compressed --no-source-map`,
+              `sass --load-path=node_modules/ "scss:${conf.distPath}/css" "fonts:${conf.distPath}/fonts" "libs:${conf.distPath}/libs" --no-source-map`
             ),
             function (err) {
               cb(err);

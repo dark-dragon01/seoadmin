@@ -24,7 +24,7 @@
       <a href="javascript:void(0);" class="menu-link menu-toggle">
         <i class="menu-icon icon-base bx bx-home-smile"></i>
         <div class="text-truncate">Dashboards</div>
-        <span class="badge bg-danger rounded-pill ms-auto">5</span>
+        <!-- <span class="badge bg-danger rounded-pill ms-auto">5</span> --!>
       </a>
       <ul class="menu-sub">
         <li class="menu-item {% if 'index' == request.resolver_match.url_name %}active{% endif %}">
@@ -32,31 +32,14 @@
             <div class="text-truncate">Analytics</div>
           </a>
         </li>
-        <li class="menu-item">
-          <a href="{% get_theme_variables 'live_preview' %}dashboard/crm/" class="menu-link" target="_blank">
-            <div class="text-truncate">CRM</div>
-            <span class="badge bg-label-primary fs-tiny rounded-pill ms-auto">PRO</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a href="{% get_theme_variables 'live_preview' %}app/ecommerce/dashboard/" class="menu-link" target="_blank">
-            <div class="text-truncate">eCommerce</div>
-            <span class="badge bg-label-primary fs-tiny rounded-pill ms-auto">PRO</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a href="{% get_theme_variables 'live_preview' %}app/logistics/dashboard/" class="menu-link" target="_blank">
-            <div class="text-truncate">Logistics</div>
-            <span class="badge bg-label-primary fs-tiny rounded-pill ms-auto">PRO</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a href="{% get_theme_variables 'live_preview' %}app/academy/dashboard/" class="menu-link" target="_blank">
-            <div class="text-truncate">Academy</div>
-            <span class="badge bg-label-primary fs-tiny rounded-pill ms-auto">PRO</span>
-          </a>
-        </li>
+
       </ul>
+    </li>
+    <li class="menu-item {% if '/project-list/' in request.path %}active{% endif %}">
+      <a href="{% url 'project-list' %}" class="menu-link">
+        <i class="menu-icon icon-base bx bx-collection"></i>
+        <div class="text-truncate">Projects List</div>
+      </a>
     </li>
     <!-- Layouts -->
     <li class="menu-item {% if '/layouts/' in request.path  %}active open{% endif %}">
@@ -92,82 +75,11 @@
         </li>
       </ul>
     </li>
-    <!-- Front Pages -->
-    <li class="menu-item">
-      <a href="javascript:void(0);" class="menu-link menu-toggle">
-        <i class='menu-icon icon-base bx bx-store'></i>
-        <div class="text-truncate">Front Pages</div>
-        <div class="badge bg-label-primary fs-tiny rounded-pill ms-auto">PRO</div>
-      </a>
-      <ul class="menu-sub">
-        <li class="menu-item">
-          <a href="{% get_theme_variables 'live_preview' %}front/landing/" class="menu-link" target="_blank">
-            <div class="text-truncate">Landing</div>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a href="{% get_theme_variables 'live_preview' %}front/pricing/" class="menu-link" target="_blank">
-            <div class="text-truncate">Pricing</div>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a href="{% get_theme_variables 'live_preview' %}front/payment/" class="menu-link" target="_blank">
-            <div class="text-truncate">Payment</div>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a href="{% get_theme_variables 'live_preview' %}front/checkout/" class="menu-link" target="_blank">
-            <div class="text-truncate">Checkout</div>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a href="{% get_theme_variables 'live_preview' %}front/help_center/" class="menu-link" target="_blank">
-            <div class="text-truncate">Help Center</div>
-          </a>
-        </li>
-      </ul>
-    </li>
-
-    <li class="menu-item">
-      <a href="{% get_theme_variables 'live_preview' %}transactions/list/" class="menu-link" target="_blank">
-        <i class="menu-icon icon-base bx bx-data"></i>
-        <div class="text-truncate">Transactions (CRUD)</div>
-        <span class="badge bg-label-primary fs-tiny rounded-pill ms-auto">PRO</span>
-      </a>
-    </li>
 
     <li class="menu-header small text-uppercase">
       <span class="menu-header-text">Apps & Pages</span>
     </li>
 
-    <li class="menu-item">
-      <a href="{% get_theme_variables 'live_preview' %}app/email/" class="menu-link" target="_blank">
-        <i class="menu-icon icon-base bx bx-envelope"></i>
-        <div class="text-truncate">Email</div>
-        <span class="badge bg-label-primary fs-tiny rounded-pill ms-auto">PRO</span>
-      </a>
-    </li>
-    <li class="menu-item">
-      <a href="{% get_theme_variables 'live_preview' %}app/chat/" class="menu-link" target="_blank">
-        <i class="menu-icon icon-base bx bx-chat"></i>
-        <div class="text-truncate">Chat</div>
-        <span class="badge bg-label-primary fs-tiny rounded-pill ms-auto">PRO</span>
-      </a>
-    </li>
-    <li class="menu-item">
-      <a href="{% get_theme_variables 'live_preview' %}app/calendar/" class="menu-link" target="_blank">
-        <i class="menu-icon icon-base bx bx-calendar"></i>
-        <div class="text-truncate">Calendar</div>
-        <span class="badge bg-label-primary fs-tiny rounded-pill ms-auto">PRO</span>
-      </a>
-    </li>
-    <li class="menu-item">
-      <a href="{% get_theme_variables 'live_preview' %}app/kanban/" class="menu-link" target="_blank">
-        <i class="menu-icon icon-base bx bx-grid"></i>
-        <div class="text-truncate">Kanban</div>
-        <span class="badge bg-label-primary fs-tiny rounded-pill ms-auto">PRO</span>
-      </a>
-    </li>
     <!-- Account -->
     <li class="menu-item {% if '/account_settings/' in request.path %}active open{% endif %}">
       <a href="javascript:void(0);" class="menu-link menu-toggle">
@@ -421,27 +333,13 @@
       </ul>
     </li>
 
-    <li class="menu-item">
-      <a href="{% get_theme_variables 'live_preview' %}form/validation/" class="menu-link" target="_blank">
-        <i class="menu-icon icon-base bx bx-list-check"></i>
-        <div class="text-truncate">Form Validation</div>
-        <span class="badge bg-label-primary fs-tiny rounded-pill ms-auto">PRO</span>
-      </a>
-    </li>
-
     <li class="menu-item {% if '/tables/basic/' in request.path %}active{% endif %}">
       <a href="{% url 'tables-basic' %}" class="menu-link">
         <i class="menu-icon icon-base bx bx-table"></i>
         <div class="text-truncate">Tables</div>
       </a>
     </li>
-    <li class="menu-item">
-      <a href="{% get_theme_variables 'live_preview' %}tables/datatables_basic/" class="menu-link" target="_blank">
-        <i class="menu-icon icon-base bx bx-grid"></i>
-        <div class="text-truncate">Datatables</div>
-        <span class="badge bg-label-primary fs-tiny rounded-pill ms-auto">PRO</span>
-      </a>
-    </li>
+
 
     <li class="menu-header small text-uppercase">
       <span class="menu-header-text">Misc</span>

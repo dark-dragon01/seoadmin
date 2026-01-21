@@ -25,6 +25,9 @@ urlpatterns = [
     # Dashboard urls
     path("", include("apps.dashboards.urls")),
 
+    # Project List urls
+    path("", include("apps.project_list.urls")),
+
     # layouts urls
     path("", include("apps.layouts.urls")),
 

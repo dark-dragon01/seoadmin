@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "apps.dashboards",
+    "apps.project_list",
     "apps.layouts",
     "apps.pages",
     "apps.authentication",
