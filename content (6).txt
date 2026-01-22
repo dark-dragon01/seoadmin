@@ -1,0 +1,160 @@
+[STATE]
+
+[SEO_TITLE]
+Donate a Car in {state} | Free Pickup & Receipt
+[/SEO_TITLE]
+
+[SEO_DESCRIPTION]
+Donate a car in {state}. Fast scheduling, possible free pickup, and donation receipt documentation.
+[/SEO_DESCRIPTION]
+
+[CONTENT]
+<h1>Car Donation in {state}</h1>
+
+<h2>Browse Donation Locations by County</h2>
+
+{COUNTY_LINKS}
+[/CONTENT]
+
+[/STATE]
+
+
+[COUNTY]
+
+[SEO_TITLE]
+Car Donation in {county} County, {state} | Start Today
+[/SEO_TITLE]
+
+[SEO_DESCRIPTION]
+Donate your vehicle in {county} County, {state}. Simple process, scheduling help, and donation documentation.
+[/SEO_DESCRIPTION]
+
+[CONTENT]
+<h1>Car Donation in {county} County, {state}</h1>
+
+
+<h2>Choose a City Near You</h2>
+
+{CITY_LINKS}
+
+<p>
+<a href="{STATE_URL}">Return to Car Donation in {state}</a>
+</p>
+[/CONTENT]
+
+[/COUNTY]
+
+
+[CITY]
+
+[SEO_TITLE]
+Car Donation {city}, {state} | Donate Your Vehicle
+[/SEO_TITLE]
+
+[SEO_DESCRIPTION]
+Donate a car in {city}, {state}. Start online, schedule pickup, and receive your donation receipt.
+
+[/SEO_DESCRIPTION]
+
+[CONTENT]
+<h1>Car Donation in {city}, {state} – Donate Today</h1>
+
+<p>
+Transform your unused vehicle into support for local programs with a trusted
+<strong>car donation service in {city}, {state}</strong>.
+Whether your vehicle runs or not, we make the donation process simple.
+</p>
+
+<h2>Start Your Car Donation – Fast & Easy</h2>
+
+<p>
+Getting started takes only minutes.
+<strong>Call <a href="tel:+18882281050">1-888-228-1050</a></strong>
+or complete our secure online form to begin your vehicle donation.
+</p>
+
+<h2>Car Donation Services in {city}, {state}</h2>
+
+<p>
+We proudly provide vehicle donation pickup throughout
+<strong>{city} and surrounding communities</strong>.
+We manage the entire process – from towing to donation receipts.
+</p>
+
+<h3>How the Donation Process Works</h3>
+
+<ul>
+  <li><strong>Step 1:</strong> Share your vehicle details online or by phone.</li>
+  <li><strong>Step 2:</strong> Schedule a pickup — towing is free.</li>
+  <li><strong>Step 3:</strong> Receive your tax-deductible receipt after sale.</li>
+</ul>
+
+<h3>What Makes Our Car Donation Program Different?</h3>
+
+<p>
+We focus on making donation easy, meaningful, and beneficial.
+</p>
+
+<h4>✔ Donate As-Is</h4>
+<p>
+No repairs or prep needed — donate working or non-running vehicles.
+</p>
+
+<h4>✔ No Selling or Advertising</h4>
+<p>
+Skip the hassle of listing or negotiating — we handle everything.
+</p>
+
+<h4>✔ Helps Local Communities</h4>
+<p>
+Your donation supports programs that benefit {county} County residents.
+</p>
+
+<h3>Vehicles Accepted</h3>
+
+<ul>
+  <li>Cars, Trucks, SUVs, Vans</li>
+  <li>Motorcycles and ATVs</li>
+  <li>RVs, Campers, and Motorhomes</li>
+  <li>Boats and Trailers</li>
+  <li>Damaged, junk, or unused vehicles</li>
+</ul>
+
+<h3>About {city}, {state} – {county} County</h3>
+
+<p>
+<strong>{city}</strong> is a community full of energy and growth.
+Donating your vehicle locally ensures your contribution
+creates impact close to home.
+</p>
+
+<h3>Why Donating Makes a Difference</h3>
+
+<ul>
+  <li>Provides support to families and veterans</li>
+  <li>Reduces waste by recycling unused vehicles</li>
+  <li>Funds important community programs</li>
+  <li>Offers a positive financial benefit through tax deductions</li>
+</ul>
+
+<h4>Donor Story</h4>
+
+<blockquote>
+“Donating my old car in {city} was so easy — pickup was fast and helping
+the community made it worth it.” – Satisfied Donor
+</blockquote>
+
+<h2>Donate a Car in {city} Today</h2>
+
+<p>
+Turn your unused vehicle into meaningful change.
+<strong>
+<a href="https://form.jotform.com/251592604476058">
+Donate your car online now
+</a>
+</strong>
+or call <strong>1-888-228-1050</strong> to get started.
+</p>
+[/CONTENT]
+
+[/CITY]

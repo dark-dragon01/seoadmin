@@ -1,0 +1,274 @@
+{% extends layout_path %}
+{% load static %}
+
+{% block title %}Manage SEO: {{ project.name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <div class="card mb-4">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">SEO Configuration: {{ project.name }}</h5>
+        <a href="{% url 'project-list' %}" class="btn btn-outline-secondary">Back to Projects</a>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    Please correct the errors below:
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+          <div class="nav-align-top mb-4">
+            <ul class="nav nav-tabs" role="tablist">
+              <li class="nav-item">
+                <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-db" aria-controls="navs-top-db" aria-selected="true">Database & Site</button>
+              </li>
+              <li class="nav-item">
+                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-patterns" aria-controls="navs-top-patterns" aria-selected="false">URL Patterns</button>
+              </li>
+              <li class="nav-item">
+                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-content" aria-controls="navs-top-content" aria-selected="false">Content Template</button>
+              </li>
+              <li class="nav-item">
+                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-settings" aria-controls="navs-top-settings" aria-selected="false">Gen Settings</button>
+              </li>
+            </ul>
+            <div class="tab-content">
+
+              <!-- DB & Site Tab -->
+              <div class="tab-pane fade show active" id="navs-top-db" role="tabpanel">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Site URL</label>
+                    {{ form.site_url }}
+                  </div>
+                  <div class="col-md-6">
+                     <label class="form-label">Table Prefix</label>
+                     {{ form.table_prefix }}
+                  </div>
+
+                  <div class="col-md-12"><hr></div>
+                  <h6 class="fw-normal">Database Connection</h6>
+
+                  <div class="col-md-6">
+                    <label class="form-label">DB Host</label>
+                    <input type="text" name="db_host" class="form-control" value="{{ form.db_host.value|default:'' }}">
+                  </div>
+                   <div class="col-md-6">
+                    <label class="form-label">DB Name</label>
+                    <input type="text" name="db_name" class="form-control" value="{{ form.db_name.value|default:'' }}">
+                  </div>
+                   <div class="col-md-6">
+                    <label class="form-label">DB User</label>
+                    <input type="text" name="db_user" class="form-control" value="{{ form.db_user.value|default:'' }}">
+                  </div>
+                   <div class="col-md-6">
+                    <label class="form-label">DB Password</label>
+                    <input type="password" name="db_password" class="form-control" value="{{ form.db_password.value|default:'' }}">
+                  </div>
+                   <div class="col-md-4">
+                    <label class="form-label">DB Port</label>
+                    <input type="number" name="db_port" class="form-control" value="{{ form.db_port.value }}">
+                  </div>
+                   <div class="col-md-4">
+                    <label class="form-label">DB Charset</label>
+                    <input type="text" name="db_charset" class="form-control" value="{{ form.db_charset.value }}">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Patterns Tab -->
+              <div class="tab-pane fade" id="navs-top-patterns" role="tabpanel">
+                 <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">State Slug Pattern</label>
+                      {{ form.state_slug_pattern }}
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">County Slug Pattern</label>
+                      {{ form.county_slug_pattern }}
+                    </div>
+                    <div class="col-md-12">
+                      <label class="form-label">City Slug Pattern</label>
+                      {{ form.city_slug_pattern }}
+                    </div>
+                     <div class="col-md-12"><hr></div>
+                    <div class="col-md-6">
+                      <label class="form-label">Root Page ID</label>
+                      <input type="number" name="root_page_id" class="form-control" value="{{ form.root_page_id.value|default:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Base Path</label>
+                      {{ form.base_path }}
+                    </div>
+                 </div>
+              </div>
+
+               <!-- Generator Settings Tab -->
+              <div class="tab-pane fade" id="navs-top-settings" role="tabpanel">
+                 <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">SEO Plugin</label>
+                      {{ form.seo_plugin }}
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Publish Status</label>
+                      {{ form.publish_status }}
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Sitemap Directory</label>
+                      {{ form.sitemap_dir }}
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Sitemap Chunk Size</label>
+                      {{ form.sitemap_chunk_size }}
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Focus Keyword Meta Key (Optional)</label>
+                      {{ form.focuskw_meta_key }}
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Template Path (Internal)</label>
+                      {{ form.template_path }}
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check mt-4">
+                            {{ form.ping_google }}
+                            <label class="form-check-label" for="id_ping_google">
+                                Ping Google after generation
+                            </label>
+                        </div>
+                    </div>
+                 </div>
+              </div>
+
+              <!-- Content Tab -->
+              <div class="tab-pane fade" id="navs-top-content" role="tabpanel">
+                <div class="row">
+                   <div class="col-md-3">
+                       <div class="nav flex-column nav-pills" role="tablist">
+                           <button class="nav-link active text-start" data-bs-toggle="pill" data-bs-target="#content-state" type="button" role="tab">State Pages</button>
+                           <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#content-county" type="button" role="tab">County Pages</button>
+                           <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#content-city" type="button" role="tab">City Pages</button>
+                           <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#content-raw" type="button" role="tab">Raw Preview</button>
+                       </div>
+                   </div>
+                   <div class="col-md-9">
+                       <div class="tab-content p-0">
+                           <!-- State -->
+                           <div class="tab-pane fade show active" id="content-state" role="tabpanel">
+                               <div class="mb-3">
+                                   <label class="form-label">State Page Title</label>
+                                   {{ form.state_title }}
+                                   <div class="form-text">Variables: {state}, {state_abbr}</div>
+                               </div>
+                               <div class="mb-3">
+                                   <label class="form-label">State Page Description</label>
+                                   {{ form.state_description }}
+                               </div>
+                               <div class="mb-3">
+                                   <label class="form-label">State Page Content</label>
+                                   {{ form.state_content }}
+                                   <div class="form-text">Available: {COUNTY_LINKS}</div>
+                               </div>
+                           </div>
+
+                           <!-- County -->
+                           <div class="tab-pane fade" id="content-county" role="tabpanel">
+                               <div class="mb-3">
+                                   <label class="form-label">County Page Title</label>
+                                   {{ form.county_title }}
+                                   <div class="form-text">Variables: {county}, {state}, {state_abbr}</div>
+                               </div>
+                               <div class="mb-3">
+                                   <label class="form-label">County Page Description</label>
+                                   {{ form.county_description }}
+                               </div>
+                               <div class="mb-3">
+                                   <label class="form-label">County Page Content</label>
+                                   {{ form.county_content }}
+                                   <div class="form-text">Available: {CITY_LINKS}, {STATE_URL}</div>
+                               </div>
+                           </div>
+
+                           <!-- City -->
+                           <div class="tab-pane fade" id="content-city" role="tabpanel">
+                               <div class="mb-3">
+                                   <label class="form-label">City Page Title</label>
+                                   {{ form.city_title }}
+                                   <div class="form-text">Variables: {city}, {county}, {state}, {state_abbr}</div>
+                               </div>
+                               <div class="mb-3">
+                                   <label class="form-label">City Page Description</label>
+                                   {{ form.city_description }}
+                               </div>
+                               <div class="mb-3">
+                                   <label class="form-label">City Page Content</label>
+                                   {{ form.city_content }}
+                               </div>
+                           </div>
+
+                           <!-- Raw/Preview -->
+                           <div class="tab-pane fade" id="content-raw" role="tabpanel">
+                               <div class="alert alert-warning">
+                                   This is a preview of the generated template file. Edits here will be overwritten by the tabs above on save.
+                               </div>
+                               {{ form.content_template }}
+                           </div>
+                       </div>
+                   </div>
+                </div>
+
+                <div class="row g-3 mt-4">
+                     <div class="col-md-12">
+                        <label class="form-label">Global Overrides (Optional)</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Title Template (Override)</label>
+                        {{ form.title_template }}
+                    </div>
+                     <div class="col-md-6">
+                        <label class="form-label">Description Template (Override)</label>
+                        {{ form.description_template }}
+                    </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <button type="submit" name="save" class="btn btn-primary me-2">Save Configuration</button>
+            <button type="submit" name="generate" class="btn btn-success">Generate Files</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<style>
+    /* Basic styling for form inputs generated by django forms if needed */
+    input[type=text], input[type=password], input[type=number], textarea {
+        display: block;
+        width: 100%;
+        padding: 0.4375rem 0.875rem;
+        font-size: 0.9375rem;
+        font-weight: 400;
+        line-height: 1.53;
+        color: #697a8d;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #d9dee3;
+        appearance: none;
+        border-radius: 0.375rem;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+</style>
+{% endblock %}

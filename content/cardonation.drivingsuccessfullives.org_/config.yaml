@@ -1,0 +1,21 @@
+base_path: car-donation
+city_slug_pattern: car-donation-{city_slug}-{state_abbr}
+county_slug_pattern: '{county_slug}'
+db:
+  charset: utf8mb4
+  host: localhost
+  name: aaaa
+  password: '215162'
+  port: 3306
+  user: aaaaaaaaaaa
+focuskw_meta_key: ''
+ping_google: false
+publish_status: publish
+root_page_id: 1111111111
+seo_plugin: rankmath
+site_url: https://cardonation.drivingsuccessfullives.org/
+sitemap_chunk_size: 45000
+sitemap_dir: .
+state_slug_pattern: '{state_abbr}'
+table_prefix: wp_
+template_path: content.txt
