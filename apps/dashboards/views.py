@@ -18,5 +18,7 @@ class DashboardsView(TemplateView):
 
         context['total_projects'] = Project.objects.count()
         context['active_projects'] = Project.objects.filter(status='active').count()
+        context['seo_configured'] = Project.objects.filter(seo_config__isnull=False).count()
+        context['recent_projects'] = Project.objects.order_by('-created_at')[:5]
 
         return context

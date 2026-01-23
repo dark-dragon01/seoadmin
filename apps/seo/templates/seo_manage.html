@@ -4,173 +4,196 @@
 {% block title %}Manage SEO: {{ project.name }}{% endblock %}
 
 {% block content %}
-<div class="row">
+<div class="row seo-manage-row">
   <div class="col-12">
-    <div class="card mb-4">
-      <div class="card-header d-flex justify-content-between align-items-center">
-        <h5 class="mb-0">SEO Configuration: {{ project.name }}</h5>
-        <a href="{% url 'project-list' %}" class="btn btn-outline-secondary">Back to Projects</a>
+    <div class="card mb-4 border-0 shadow-sm">
+      <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-3">
+        <h5 class="mb-0 text-primary">SEO Configuration: <span class="fw-bold text-dark">{{ project.name }}</span></h5>
+        <a href="{% url 'project-list' %}" class="btn btn-outline-secondary btn-sm"><i class='bx bx-arrow-back me-1'></i> Back to Projects</a>
       </div>
-      <div class="card-body">
-        <form method="post">
+      <div class="card-body p-0">
+        <form method="post" id="seo-config-form">
           {% csrf_token %}
             {% if form.errors %}
-                <div class="alert alert-danger">
-                    Please correct the errors below:
+                <div class="alert alert-danger m-3">
+                    <strong>Please correct the errors below:</strong>
                     {{ form.errors }}
                 </div>
             {% endif %}
 
-          <div class="nav-align-top mb-4">
-            <ul class="nav nav-tabs" role="tablist">
+          <div class="nav-align-top">
+            <ul class="nav nav-tabs nav-fill border-bottom-0" role="tablist">
               <li class="nav-item">
-                <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-db" aria-controls="navs-top-db" aria-selected="true">Database & Site</button>
+                <button type="button" class="nav-link active py-3 rounded-0" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-db" aria-controls="navs-top-db" aria-selected="true"><i class='bx bx-data me-2'></i>Database & Site</button>
               </li>
               <li class="nav-item">
-                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-patterns" aria-controls="navs-top-patterns" aria-selected="false">URL Patterns</button>
+                <button type="button" class="nav-link py-3 rounded-0" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-patterns" aria-controls="navs-top-patterns" aria-selected="false"><i class='bx bx-link me-2'></i>URL Patterns</button>
               </li>
               <li class="nav-item">
-                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-content" aria-controls="navs-top-content" aria-selected="false">Content Template</button>
+                <button type="button" class="nav-link py-3 rounded-0" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-content" aria-controls="navs-top-content" aria-selected="false"><i class='bx bx-file me-2'></i>Content Template</button>
               </li>
               <li class="nav-item">
-                <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-settings" aria-controls="navs-top-settings" aria-selected="false">Gen Settings</button>
+                <button type="button" class="nav-link py-3 rounded-0" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-settings" aria-controls="navs-top-settings" aria-selected="false"><i class='bx bx-cog me-2'></i>Settings</button>
+              </li>
+                <button type="button" class="nav-link py-3 rounded-0 bg-label-primary text-primary fw-bold" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-generator" aria-controls="navs-top-generator" aria-selected="false"><i class='bx bx-rocket me-2'></i>Generator</button>
+              </li>
+              <li class="nav-item">
+                <button type="button" class="nav-link py-3 rounded-0" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-manager" aria-controls="navs-top-manager" aria-selected="false"><i class='bx bx-list-check me-2'></i>SEO Manager</button>
               </li>
             </ul>
-            <div class="tab-content">
+
+            <div class="tab-content p-4 bg-light bg-opacity-10 seo-tab-content">
 
               <!-- DB & Site Tab -->
               <div class="tab-pane fade show active" id="navs-top-db" role="tabpanel">
-                <div class="row g-3">
+                <div class="row g-4">
                   <div class="col-md-6">
-                    <label class="form-label">Site URL</label>
+                    <label class="form-label fw-semibold">Site URL</label>
                     {{ form.site_url }}
                   </div>
                   <div class="col-md-6">
-                     <label class="form-label">Table Prefix</label>
+                     <label class="form-label fw-semibold">Table Prefix</label>
                      {{ form.table_prefix }}
                   </div>
 
-                  <div class="col-md-12"><hr></div>
-                  <h6 class="fw-normal">Database Connection</h6>
+                  <div class="col-12"><hr class="text-muted opacity-25"></div>
+                  <div class="col-12"><h6 class="fw-bold text-muted text-uppercase small mb-0">Database Connection</h6></div>
 
                   <div class="col-md-6">
                     <label class="form-label">DB Host</label>
-                    <input type="text" name="db_host" class="form-control" value="{{ form.db_host.value|default:'' }}">
+                    <input type="text" name="db_host" class="form-control" value="{{ form.db_host.value|default:'' }}" placeholder="localhost">
                   </div>
                    <div class="col-md-6">
                     <label class="form-label">DB Name</label>
-                    <input type="text" name="db_name" class="form-control" value="{{ form.db_name.value|default:'' }}">
+                    <input type="text" name="db_name" class="form-control" value="{{ form.db_name.value|default:'' }}" placeholder="wordpress_db">
                   </div>
                    <div class="col-md-6">
                     <label class="form-label">DB User</label>
-                    <input type="text" name="db_user" class="form-control" value="{{ form.db_user.value|default:'' }}">
+                    <input type="text" name="db_user" class="form-control" value="{{ form.db_user.value|default:'' }}" placeholder="root">
                   </div>
                    <div class="col-md-6">
                     <label class="form-label">DB Password</label>
-                    <input type="password" name="db_password" class="form-control" value="{{ form.db_password.value|default:'' }}">
+                    <input type="password" name="db_password" class="form-control" value="{{ form.db_password.value|default:'' }}" placeholder="••••••••">
                   </div>
                    <div class="col-md-4">
                     <label class="form-label">DB Port</label>
-                    <input type="number" name="db_port" class="form-control" value="{{ form.db_port.value }}">
+                    <input type="number" name="db_port" class="form-control" value="{{ form.db_port.value }}" placeholder="3306">
                   </div>
                    <div class="col-md-4">
                     <label class="form-label">DB Charset</label>
-                    <input type="text" name="db_charset" class="form-control" value="{{ form.db_charset.value }}">
+                    <input type="text" name="db_charset" class="form-control" value="{{ form.db_charset.value }}" placeholder="utf8mb4">
                   </div>
+                </div>
+                <!-- Wizard Action -->
+                <div class="d-flex justify-content-end mt-4 pt-2 border-top">
+                    <button type="button" class="btn btn-primary" onclick="saveAndNext(this, '#navs-top-patterns')">Next: URL Patterns <i class='bx bx-right-arrow-alt ms-1'></i></button>
                 </div>
               </div>
 
               <!-- Patterns Tab -->
               <div class="tab-pane fade" id="navs-top-patterns" role="tabpanel">
-                 <div class="row g-3">
+                 <div class="row g-4">
                     <div class="col-md-6">
-                      <label class="form-label">State Slug Pattern</label>
+                      <label class="form-label fw-semibold">State Slug Pattern</label>
                       {{ form.state_slug_pattern }}
                     </div>
                     <div class="col-md-6">
-                      <label class="form-label">County Slug Pattern</label>
+                      <label class="form-label fw-semibold">County Slug Pattern</label>
                       {{ form.county_slug_pattern }}
                     </div>
                     <div class="col-md-12">
-                      <label class="form-label">City Slug Pattern</label>
+                      <label class="form-label fw-semibold">City Slug Pattern</label>
                       {{ form.city_slug_pattern }}
+                      <div class="form-text">Available: {state}, {state_abbr}, {county}, {city}</div>
                     </div>
-                     <div class="col-md-12"><hr></div>
+                     <div class="col-12"><hr class="text-muted opacity-25"></div>
                     <div class="col-md-6">
-                      <label class="form-label">Root Page ID</label>
-                      <input type="number" name="root_page_id" class="form-control" value="{{ form.root_page_id.value|default:'' }}">
+                      <label class="form-label fw-semibold">Root Page ID</label>
+                      <input type="number" name="root_page_id" class="form-control" value="{{ form.root_page_id.value|default:'' }}" placeholder="e.g. 10">
                     </div>
                     <div class="col-md-6">
-                      <label class="form-label">Base Path</label>
+                      <label class="form-label fw-semibold">Base Path</label>
                       {{ form.base_path }}
                     </div>
+                     <div class="col-md-12">
+                         <div class="rounded-3 mt-2">
+                            <div class="form-check form-switch mb-1">
+                                {{ form.update_slugs }}
+                                <label class="form-check-label fw-bold text-dark" for="id_update_slugs">
+                                    Update Existing Pages
+                                </label>
+                            </div>
+                            <p class="text-muted small mb-0">
+                                {{ form.update_slugs.help_text }}
+                            </p>
+                        </div>
+                    </div>
+                 </div>
+                 <!-- Wizard Action -->
+                 <div class="d-flex justify-content-end mt-4 pt-2 border-top">
+                     <button type="button" class="btn btn-primary" onclick="saveAndNext(this, '#navs-top-content')">Next: Content Template <i class='bx bx-right-arrow-alt ms-1'></i></button>
                  </div>
               </div>
 
                <!-- Generator Settings Tab -->
               <div class="tab-pane fade" id="navs-top-settings" role="tabpanel">
-                 <div class="row g-3">
+                 <div class="row g-4">
                     <div class="col-md-6">
-                      <label class="form-label">SEO Plugin</label>
+                      <label class="form-label fw-semibold">SEO Plugin</label>
                       {{ form.seo_plugin }}
                     </div>
                     <div class="col-md-6">
-                      <label class="form-label">Publish Status</label>
+                      <label class="form-label fw-semibold">Publish Status</label>
                       {{ form.publish_status }}
                     </div>
                     <div class="col-md-6">
-                      <label class="form-label">Sitemap Directory</label>
+                      <label class="form-label fw-semibold">Sitemap Directory</label>
                       {{ form.sitemap_dir }}
                     </div>
                     <div class="col-md-6">
-                      <label class="form-label">Sitemap Chunk Size</label>
+                      <label class="form-label fw-semibold">Sitemap Chunk Size</label>
                       {{ form.sitemap_chunk_size }}
                     </div>
                     <div class="col-md-6">
-                      <label class="form-label">Focus Keyword Meta Key (Optional)</label>
+                      <label class="form-label fw-semibold">Focus Keyword Meta Key (Optional)</label>
                       {{ form.focuskw_meta_key }}
                     </div>
                     <div class="col-md-6">
-                      <label class="form-label">Template Path (Internal)</label>
-                      {{ form.template_path }}
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-check mt-4">
-                            {{ form.ping_google }}
-                            <label class="form-check-label" for="id_ping_google">
-                                Ping Google after generation
-                            </label>
-                        </div>
+                        <!-- Removed update_slugs -->
                     </div>
                  </div>
+                  <!-- Wizard Action -->
+                  <div class="d-flex justify-content-end mt-4 pt-2 border-top">
+                      <button type="button" class="btn btn-primary" onclick="saveAndNext(this, '#navs-top-generator')">Next: Generator <i class='bx bx-right-arrow-alt ms-1'></i></button>
+                  </div>
               </div>
 
               <!-- Content Tab -->
               <div class="tab-pane fade" id="navs-top-content" role="tabpanel">
                 <div class="row">
-                   <div class="col-md-3">
-                       <div class="nav flex-column nav-pills" role="tablist">
-                           <button class="nav-link active text-start" data-bs-toggle="pill" data-bs-target="#content-state" type="button" role="tab">State Pages</button>
-                           <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#content-county" type="button" role="tab">County Pages</button>
-                           <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#content-city" type="button" role="tab">City Pages</button>
-                           <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#content-raw" type="button" role="tab">Raw Preview</button>
+                   <div class="col-md-3 border-end">
+                       <div class="nav flex-column nav-pills me-3" role="tablist">
+                           <button class="nav-link active text-start mb-2" data-bs-toggle="pill" data-bs-target="#content-state" type="button" role="tab"><i class='bx bx-map me-2'></i>State Pages</button>
+                           <button class="nav-link text-start mb-2" data-bs-toggle="pill" data-bs-target="#content-county" type="button" role="tab"><i class='bx bx-map-alt me-2'></i>County Pages</button>
+                           <button class="nav-link text-start mb-2" data-bs-toggle="pill" data-bs-target="#content-city" type="button" role="tab"><i class='bx bxs-city me-2'></i>City Pages</button>
+                           <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#content-raw" type="button" role="tab"><i class='bx bx-code-alt me-2'></i>Raw Preview</button>
                        </div>
                    </div>
                    <div class="col-md-9">
-                       <div class="tab-content p-0">
+                       <div class="tab-content p-0 ps-3">
                            <!-- State -->
                            <div class="tab-pane fade show active" id="content-state" role="tabpanel">
                                <div class="mb-3">
-                                   <label class="form-label">State Page Title</label>
+                                   <label class="form-label fw-bold">State Page Title</label>
                                    {{ form.state_title }}
                                    <div class="form-text">Variables: {state}, {state_abbr}</div>
                                </div>
                                <div class="mb-3">
-                                   <label class="form-label">State Page Description</label>
+                                   <label class="form-label fw-bold">State Page Description</label>
                                    {{ form.state_description }}
                                </div>
                                <div class="mb-3">
-                                   <label class="form-label">State Page Content</label>
+                                   <label class="form-label fw-bold">State Page Content</label>
                                    {{ form.state_content }}
                                    <div class="form-text">Available: {COUNTY_LINKS}</div>
                                </div>
@@ -179,16 +202,16 @@
                            <!-- County -->
                            <div class="tab-pane fade" id="content-county" role="tabpanel">
                                <div class="mb-3">
-                                   <label class="form-label">County Page Title</label>
+                                   <label class="form-label fw-bold">County Page Title</label>
                                    {{ form.county_title }}
                                    <div class="form-text">Variables: {county}, {state}, {state_abbr}</div>
                                </div>
                                <div class="mb-3">
-                                   <label class="form-label">County Page Description</label>
+                                   <label class="form-label fw-bold">County Page Description</label>
                                    {{ form.county_description }}
                                </div>
                                <div class="mb-3">
-                                   <label class="form-label">County Page Content</label>
+                                   <label class="form-label fw-bold">County Page Content</label>
                                    {{ form.county_content }}
                                    <div class="form-text">Available: {CITY_LINKS}, {STATE_URL}</div>
                                </div>
@@ -197,16 +220,16 @@
                            <!-- City -->
                            <div class="tab-pane fade" id="content-city" role="tabpanel">
                                <div class="mb-3">
-                                   <label class="form-label">City Page Title</label>
+                                   <label class="form-label fw-bold">City Page Title</label>
                                    {{ form.city_title }}
                                    <div class="form-text">Variables: {city}, {county}, {state}, {state_abbr}</div>
                                </div>
                                <div class="mb-3">
-                                   <label class="form-label">City Page Description</label>
+                                   <label class="form-label fw-bold">City Page Description</label>
                                    {{ form.city_description }}
                                </div>
                                <div class="mb-3">
-                                   <label class="form-label">City Page Content</label>
+                                   <label class="form-label fw-bold">City Page Content</label>
                                    {{ form.city_content }}
                                </div>
                            </div>
@@ -214,7 +237,7 @@
                            <!-- Raw/Preview -->
                            <div class="tab-pane fade" id="content-raw" role="tabpanel">
                                <div class="alert alert-warning">
-                                   This is a preview of the generated template file. Edits here will be overwritten by the tabs above on save.
+                                   <i class='bx bx-info-circle me-1'></i> This is a preview of generated templates. Edits here will be overwritten by tabs on save.
                                </div>
                                {{ form.content_template }}
                            </div>
@@ -222,27 +245,196 @@
                    </div>
                 </div>
 
-                <div class="row g-3 mt-4">
+                <div class="row g-3 mt-4 pt-3 border-top">
                      <div class="col-md-12">
-                        <label class="form-label">Global Overrides (Optional)</label>
+                        <label class="form-label fw-bold">Global Overrides (Optional)</label>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label">Title Template (Override)</label>
+                        <label class="form-label text-muted small">Title Template (Override)</label>
                         {{ form.title_template }}
                     </div>
                      <div class="col-md-6">
-                        <label class="form-label">Description Template (Override)</label>
+                        <label class="form-label text-muted small">Description Template (Override)</label>
                         {{ form.description_template }}
                     </div>
                 </div>
+                  <!-- Wizard Action -->
+                  <div class="d-flex justify-content-end mt-4 pt-2 border-top">
+                       <button type="button" class="btn btn-primary" onclick="saveAndNext(this, '#navs-top-settings')">Next: Settings <i class='bx bx-right-arrow-alt ms-1'></i></button>
+                  </div>
+              </div>
+
+              <!-- Generator Tab -->
+              <div class="tab-pane fade" id="navs-top-generator" role="tabpanel">
+                  <div class="row g-4">
+                    <!-- Left Column: Settings -->
+                    <div class="col-lg-4 border-end">
+                      <div class="d-flex flex-column gap-4">
+
+                        <!-- Header -->
+                         <div class="mb-2">
+                             <h5 class="mb-1 text-primary fw-bold"><i class='bx bx-map-pin me-2'></i>Selection</h5>
+                             <p class="text-muted small mb-0">Select target locations for generation.</p>
+                         </div>
+
+                        <!-- States -->
+                        <div class="card bg-white shadow-none border">
+                            <div class="card-header p-2 bg-light d-flex justify-content-between align-items-center border-bottom">
+                                <span class="fw-bold small text-uppercase">States</span>
+                                <div class="form-check form-check-inline m-0">
+                                    <input class="form-check-input" type="checkbox" id="gen-all-states" checked>
+                                    <label class="form-check-label small" for="gen-all-states">All</label>
+                                </div>
+                            </div>
+                            <div class="p-2 border-bottom">
+                                <div class="input-group input-group-sm input-group-merge">
+                                    <span class="input-group-text border-0 ps-2"><i class="bx bx-search"></i></span>
+                                    <input type="text" id="search-states" class="form-control border-0 ps-1" placeholder="Search states...">
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <select id="gen-states" class="form-select border-0 shadow-none" multiple style="border-radius: 0;">
+                                    {% for s in states %}
+                                    <option value="{{ s.state_abbr }}">{{ s.state }} ({{ s.state_abbr }})</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Counties -->
+                        <div class="card bg-white shadow-none border">
+                            <div class="card-header p-2 bg-light d-flex justify-content-between align-items-center border-bottom">
+                                <span class="fw-bold small text-uppercase">Counties</span>
+                                <div class="form-check form-check-inline m-0">
+                                    <input class="form-check-input" type="checkbox" id="gen-all-counties" checked>
+                                    <label class="form-check-label small" for="gen-all-counties">All</label>
+                                </div>
+                            </div>
+                             <div class="p-2 border-bottom">
+                                <div class="input-group input-group-sm input-group-merge">
+                                    <span class="input-group-text border-0 ps-2"><i class="bx bx-search"></i></span>
+                                    <input type="text" id="search-counties" class="form-control border-0 ps-1" placeholder="Search counties...">
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <select id="gen-counties" class="form-select border-0 shadow-none" multiple style="border-radius: 0;" disabled>
+                                    <option>Select state first...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Cities Options -->
+                        <div class=" rounded-3">
+                             <div class="form-check form-switch mb-2">
+                                <input class="form-check-input" type="checkbox" id="gen-all-cities" checked>
+                                <label class="form-check-label fw-bold text-dark" for="gen-all-cities">
+                                    Generate All Cities
+                                </label>
+                            </div>
+                             <p class="text-muted small mb-0">
+                                If checked, all cities in the selected counties will be included. Uncheck to filter specific cities.
+                            </p>
+                        </div>
+
+                        <div id="city-select-container" class="card bg-white shadow-none border" style="display:none;">
+                            <div class="card-header p-2 bg-light d-flex justify-content-between align-items-center border-bottom">
+                                <span class="fw-bold small text-uppercase">Select Specific Cities</span>
+                            </div>
+                             <div class="p-2 border-bottom">
+                                <div class="input-group input-group-sm input-group-merge">
+                                    <span class="input-group-text border-0 ps-2"><i class="bx bx-search"></i></span>
+                                    <input type="text" id="search-cities" class="form-control border-0 ps-1" placeholder="Search cities...">
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <select id="gen-cities" class="form-select border-0 shadow-none" multiple>
+                                </select>
+                            </div>
+                        </div>
+
+                      </div>
+                    </div>
+
+                    <!-- Right Column: Execution -->
+                    <div class="col-lg-8 ps-lg-4">
+                        <div class="d-flex flex-column gap-4">
+
+                             <div class="mb-2 d-flex justify-content-between align-items-end">
+                                 <div>
+                                     <h5 class="mb-1 text-primary fw-bold"><i class='bx bx-run me-2'></i>Execution & Results</h5>
+                                     <p class="text-muted small mb-0">Preview changes or commit to database.</p>
+                                 </div>
+                                  <div class="btn-group">
+                                      <button type="button" class="btn btn-outline-primary" id="btn-preview">
+                                          <i class="bx bx-search-alt me-1"></i> Analyze
+                                      </button>
+                                      <button type="button" class="btn btn-primary" id="btn-commit" disabled>
+                                          <i class="bx bx-check-circle me-1"></i> Generate
+                                      </button>
+                                  </div>
+                             </div>
+
+                             <!-- Console -->
+                             <div class="card bg-dark text-white border-0 shadow-sm overflow-hidden">
+                                  <div class="card-header py-2 px-3 border-bottom border-secondary bg-black bg-opacity-25 d-flex justify-content-between align-items-center">
+                                      <span class="small text-uppercase fw-bold font-monospace text-light"><i class='bx bx-terminal me-2'></i>Console</span>
+                                      <span id="log-status" class="badge bg-secondary">Idle</span>
+                                  </div>
+                                  <div class="card-body p-0 position-relative">
+                                      <!-- Progress Overlay -->
+                                      <div id="gen-progress" class="progress position-absolute w-100 start-0 top-0" style="height: 3px; display: none; z-index: 10;">
+                                          <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 100%"></div>
+                                      </div>
+
+                                      <pre id="gen-log" class="p-3 mb-0 text-success font-monospace seo-gen-log">Ready to generate.</pre>
+                                  </div>
+                              </div>
+
+                               <!-- Results Moved to SEO Manager Tab -->
+
+                                </div>
+                             </div>
+
+                       </div>
+                  </div>
+              </div>
+              <!-- SEO Manager Tab -->
+              <div class="tab-pane fade" id="navs-top-manager" role="tabpanel">
+                  <div class="row">
+                       <div class="col-12">
+                           <div class="alert alert-info">
+                               <h6 class="alert-heading fw-bold mb-1"><i class='bx bx-info-circle me-1'></i> SEO Management</h6>
+                               <p class="mb-0 small">View and manage generated pages on your WordPress site.</p>
+                           </div>
+
+                           <!-- Moved Results Card Here -->
+                           <!-- Moved Results Card Here -->
+                           <div class="card border shadow-sm">
+                                 <div class="card-header bg-white py-2 px-3 border-bottom d-flex justify-content-between align-items-center">
+                                     <h6 class="mb-0 fw-bold text-dark">Generated Pages on WordPress</h6>
+                                     <button class="btn btn-xs btn-icon btn-outline-secondary" type="button" onclick="refreshPageList()" title="Refresh List">
+                                        <i class="bx bx-refresh"></i>
+                                    </button>
+                                </div>
+                                <div class="bg-light p-2 border-bottom">
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-white border-end-0"><i class="bx bx-search"></i></span>
+                                        <input type="text" id="page-search" class="form-control bg-white border-start-0" placeholder="Filter generated pages...">
+                                    </div>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div id="generated-pages-list" class="overflow-auto seo-page-list">
+                                        <!-- List injected by JS -->
+                                        <div class="p-4 text-center text-muted"><p>Loading pages...</p></div>
+                                    </div>
+                                </div>
+                             </div>
+
+                       </div>
+                  </div>
               </div>
 
             </div>
-          </div>
-
-          <div class="mt-4">
-            <button type="submit" name="save" class="btn btn-primary me-2">Save Configuration</button>
-            <button type="submit" name="generate" class="btn btn-success">Generate Files</button>
           </div>
 
         </form>
@@ -250,25 +442,713 @@
     </div>
   </div>
 </div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editPageModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Page Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+         <form id="edit-page-form">
+            <input type="hidden" id="edit-page-id">
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" id="edit-page-title" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">SEO Description</label>
+                <textarea id="edit-page-desc" class="form-control" rows="3"></textarea>
+            </div>
+         </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" onclick="savePageDetails()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 {% endblock %}
 
 {% block page_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // === Variables ===
+    const project_id = "{{ project.id }}";
+    const csrf_token = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+    // Selects
+    const statesSelect = document.getElementById('gen-states');
+    const countiesSelect = document.getElementById('gen-counties');
+    const citiesSelect = document.getElementById('gen-cities');
+
+    // Checkboxes
+    const allStatesCheck = document.getElementById('gen-all-states');
+    const allCountiesCheck = document.getElementById('gen-all-counties');
+    const allCitiesCheck = document.getElementById('gen-all-cities');
+
+    // Search Inputs
+    const searchStates = document.getElementById('search-states');
+    const searchCounties = document.getElementById('search-counties');
+    const searchCities = document.getElementById('search-cities');
+
+    // Buttons & Logic
+    const btnPreview = document.getElementById('btn-preview');
+    const btnCommit = document.getElementById('btn-commit');
+    const logOutput = document.getElementById('gen-log');
+    const logStatus = document.getElementById('log-status');
+    const progress = document.getElementById('gen-progress');
+    const pagesContainer = document.getElementById('generated-pages-list');
+    const pageSearchInput = document.getElementById('page-search');
+
+    // === Wizard Logic ===
+
+    // Listen for Tab Changes (Manual Navigation)
+    const tabEls = document.querySelectorAll('button[data-bs-toggle="tab"]');
+    tabEls.forEach(tabEl => {
+        tabEl.addEventListener('hide.bs.tab', function (event) {
+            // "hide.bs.tab" fires on the current active tab when a new one is clicked.
+            // We Validate & Auto-Save here.
+
+            const activePane = document.querySelector(event.target.getAttribute('data-bs-target'));
+            if (!activePane) return;
+
+            // 1. Validate inputs in the current tab
+            const inputs = activePane.querySelectorAll('input, select, textarea');
+            let valid = true;
+            for (let input of inputs) {
+                if (!input.checkValidity()) {
+                    valid = false;
+                    input.reportValidity(); // Show browser error popover
+                    break;
+                }
+            }
+
+            if (!valid) {
+                event.preventDefault(); // Stop tab switch
+                return;
+            }
+
+            // 2. Auto-Save (Background)
+            // We use sendBeacon or simple fetch without formatting response for speed
+            const formData = new FormData(document.getElementById('seo-config-form'));
+            fetch(window.location.href, {
+                method: 'POST',
+                body: formData,
+                headers: {'X-Requested-With': 'XMLHttpRequest'}
+            }).then(r => {
+                if(r.ok) console.log("Auto-saved on tab switch.");
+            });
+        });
+    });
+
+    // Auto-load Generated Pages when Manager tab is shown
+    const managerTabBtn = document.querySelector('button[data-bs-target="#navs-top-manager"]');
+    if(managerTabBtn) {
+        managerTabBtn.addEventListener('shown.bs.tab', function (e) {
+             refreshPageList();
+        });
+    }
+
+    window.saveAndNext = function(btnElement, nextTabId) {
+        const form = document.getElementById('seo-config-form');
+
+        // Browser Validation - Scope to visible fields
+        if (!form.reportValidity()) return false;
+
+        // Find current tab inputs to ensure they are valid (extra check)
+        const activeTab = document.querySelector('.tab-pane.active');
+        if (activeTab) {
+            const inputs = activeTab.querySelectorAll('input, select, textarea');
+            for (let input of inputs) {
+                if (!input.checkValidity()) {
+                    input.reportValidity();
+                    return false;
+                }
+            }
+        }
+
+        // AJAX Save
+        const formData = new FormData(form);
+        const originalBtnText = btnElement.innerHTML;
+        btnElement.disabled = true;
+        btnElement.innerHTML = "<i class='bx bx-loader-alt bx-spin me-1'></i> Saving...";
+
+        fetch(window.location.href, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+            }
+        })
+        .then(response => {
+             if (response.ok) {
+                 return response.json();
+             }
+             throw new Error('Save failed');
+        })
+        .then(data => {
+            btnElement.innerHTML = "<i class='bx bx-check me-1'></i> Saved!";
+            setTimeout(() => {
+                btnElement.disabled = false;
+                btnElement.innerHTML = originalBtnText;
+
+                // Switch Tab
+                if (nextTabId) {
+                    // Use Bootstrap API to switch
+                    const nextTabEl = document.querySelector(`button[data-bs-target="${nextTabId}"]`);
+                    if(nextTabEl) {
+                        const tab = new bootstrap.Tab(nextTabEl);
+                        tab.show();
+                    }
+                    window.scrollTo(0, 0);
+                }
+            }, 500);
+        })
+        .catch(error => {
+            console.error(error);
+            alert("Error saving configuration.");
+            btnElement.disabled = false;
+            btnElement.innerHTML = originalBtnText;
+        });
+    }
+
+    // === Helper Functions ===
+
+    // Get array of selected values
+    const getSelected = (select) => Array.from(select.selectedOptions).map(o => o.value);
+
+    // Setup "Select All" with bidirectional sync
+    function setupSelectAll(checkbox, selectElement, onChangeCallback) {
+        if (!checkbox || !selectElement) return;
+
+        // Checkbox -> Select All Options (checking visibility for search filter compatibility)
+        checkbox.addEventListener('change', function() {
+            const isChecked = this.checked;
+            Array.from(selectElement.options).forEach(opt => {
+                if(!opt.hidden && opt.style.display !== 'none') { // Only select visible options if search is active
+                    opt.selected = isChecked;
+                }
+            });
+            selectElement.dispatchEvent(new Event('change'));
+        });
+
+        // Select Options -> Checkbox Sync
+        selectElement.addEventListener('change', function() {
+            const allOpts = Array.from(selectElement.options);
+            const visibleOpts = allOpts.filter(o => !o.hidden && o.style.display !== 'none');
+
+            // If selection matches all visible options (and there are visible options)
+            const allSelected = visibleOpts.length > 0 &&
+                                visibleOpts.every(o => o.selected);
+
+            if (checkbox.checked !== allSelected) {
+                checkbox.checked = allSelected;
+            }
+            if (onChangeCallback) onChangeCallback();
+        });
+    }
+
+    // Setup Search Filter
+    function setupSearch(input, select) {
+        if(!input || !select) return;
+        input.addEventListener('keyup', function() {
+            const term = this.value.toLowerCase().trim();
+            Array.from(select.options).forEach(opt => {
+                const text = opt.text.toLowerCase();
+                const match = term === '' || text.includes(term);
+                opt.style.display = match ? '' : 'none';
+                opt.hidden = !match;
+            });
+        });
+    }
+
+    // === Initialization ===
+
+    setupSelectAll(allStatesCheck, statesSelect, () => loadCounties());
+    setupSelectAll(allCountiesCheck, countiesSelect, () => loadCities());
+
+    setupSearch(searchStates, statesSelect);
+    setupSearch(searchCounties, countiesSelect);
+    setupSearch(searchCities, citiesSelect);
+
+    // Toggle Cities Select Visibility
+    if (allCitiesCheck) {
+        allCitiesCheck.addEventListener('change', function() {
+            const container = document.getElementById('city-select-container');
+            if (container) {
+                container.style.display = this.checked ? 'none' : 'block';
+            }
+        });
+    }
+
+    // === Data Loading ===
+
+    function loadCounties() {
+        const selectedStates = getSelected(statesSelect);
+
+        // Reset Search
+        if(searchCounties) searchCounties.value = '';
+
+        // Only disable if no states selected (if previously loaded)
+        if (selectedStates.length === 0) {
+            countiesSelect.innerHTML = '<option>Select state first...</option>';
+            countiesSelect.disabled = true;
+            return;
+        }
+
+        countiesSelect.disabled = true;
+        countiesSelect.innerHTML = '<option>Loading...</option>';
+
+        const params = new URLSearchParams();
+        params.append('action', 'load_counties');
+        selectedStates.forEach(s => params.append('states[]', s));
+
+        fetch(`{% url 'seo_location_ajax' %}?${params.toString()}`)
+        .then(r => r.json())
+        .then(data => {
+            countiesSelect.innerHTML = '';
+            if (data.counties) {
+                data.counties.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = `${c.state_abbr}|${c.county}`;
+                    opt.text = `${c.county} (${c.state_abbr})`;
+                    countiesSelect.add(opt);
+                });
+                countiesSelect.disabled = false;
+                if(allCountiesCheck.checked) {
+                    Array.from(countiesSelect.options).forEach(o => o.selected = true);
+                }
+                countiesSelect.dispatchEvent(new Event('change'));
+            }
+        });
+    }
+
+    function loadCities() {
+        const selectedCounties = getSelected(countiesSelect);
+
+        if(searchCities) searchCities.value = '';
+
+        if (selectedCounties.length === 0) {
+            citiesSelect.innerHTML = '';
+            return;
+        }
+
+        citiesSelect.innerHTML = '<option>Loading...</option>';
+        const params = new URLSearchParams();
+        params.append('action', 'load_cities');
+        selectedCounties.forEach(c => params.append('counties[]', c));
+
+        fetch(`{% url 'seo_location_ajax' %}?${params.toString()}`)
+        .then(r => r.json())
+        .then(data => {
+            citiesSelect.innerHTML = '';
+            if (data.cities) {
+                data.cities.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.id;
+                    opt.text = c.city;
+                    citiesSelect.add(opt);
+                });
+            }
+        });
+    }
+
+    // === Execution Logic ===
+
+    function runGeneration(action) {
+        let ids = [];
+        if (allCitiesCheck.checked) {
+             // If all included, we grab values from loaded options
+             // Optimization: We might need to handle this differently if list is not fully loaded,
+             // but based on current flow, they are loaded.
+             ids = Array.from(citiesSelect.options).map(o => o.value);
+        } else {
+             ids = getSelected(citiesSelect);
+        }
+
+        ids = ids.filter(id => id && !isNaN(id));
+
+        if (ids.length === 0) {
+            // Fallback: If cities not loaded but counties selected & "All Cities" checked,
+            // the user might expect backend to handle "all in these counties".
+            // For now, let's enforce selection loading.
+            alert("No cities selected or loaded. Please wait for loading.");
+            return;
+        }
+
+        btnPreview.disabled = true;
+        btnCommit.disabled = true;
+        progress.style.display = 'block';
+        logOutput.textContent = `[${new Date().toLocaleTimeString()}] Starting ${action}...\n`;
+        logStatus.textContent = "Running";
+        logStatus.className = "badge bg-warning";
+
+        fetch("{% url 'seo_gen_ajax' project.id %}", {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf_token},
+            body: JSON.stringify({ action: action, ids: ids })
+        })
+        .then(r => r.json())
+        .then(data => {
+            progress.style.display = 'none';
+            btnPreview.disabled = false;
+            btnCommit.disabled = false;
+
+            if (data.error) {
+                logOutput.textContent += `\nERROR: ${data.error}`;
+                logStatus.textContent = "Failed";
+                logStatus.className = "badge bg-danger";
+            } else {
+                logOutput.textContent = data.logs.join('\n');
+                logStatus.textContent = "Success";
+                logStatus.className = "badge bg-success";
+                if (action === 'commit') refreshPageList();
+            }
+        })
+        .catch(err => {
+             progress.style.display = 'none';
+             btnPreview.disabled = false;
+             btnCommit.disabled = false;
+             logOutput.textContent += `\nNetwork Error: ${err}`;
+             logStatus.textContent = "Error";
+             logStatus.className = "badge bg-danger";
+        });
+    }
+
+    btnPreview.addEventListener('click', () => runGeneration('preview'));
+    btnCommit.addEventListener('click', () => {
+        if(confirm("This will create/update pages in the database. Continue?")) {
+            runGeneration('commit');
+        }
+    });
+
+    // === Generated Pages List ===
+
+    window.refreshPageList = function() {
+        if(!pagesContainer) return;
+        pagesContainer.innerHTML = '<div class="p-4 text-center text-muted"><i class="bx bx-loader-alt bx-spin fs-4"></i><div class="mt-2">Loading pages...</div></div>';
+
+        fetch("{% url 'seo_gen_ajax' project.id %}?action=list_pages")
+        .then(r => r.json())
+        .then(data => {
+            if(data.error) {
+                pagesContainer.innerHTML = `<div class="p-3 text-danger"><i class='bx bx-error me-2'></i>${data.error}</div>`;
+                return;
+            }
+            renderPages(data.pages || []);
+        });
+    };
+
+     function renderPages(pages) {
+          if (!pages || pages.length === 0) {
+              pagesContainer.innerHTML = '<div class="p-4 text-center text-muted"><i class="bx bx-ghost fs-3 mb-2"></i><p>No generated pages found.</p></div>';
+              return;
+          }
+
+          const buildHtml = (items, level=0) => {
+              let html = '';
+              items.forEach(item => {
+                  const pl = level * 20 + 10;
+                  const typeBadge = item.type === 'state' ? 'bg-primary' : (item.type === 'county' ? 'bg-info' : 'bg-secondary');
+                  const status = item.status || 'publish';
+                  const isDraft = status === 'draft';
+
+                  // Encode for data attributes
+                  const titleSafe = item.title.replace(/"/g, '&quot;');
+                  const descSafe = (item.description || '').replace(/"/g, '&quot;');
+
+                  html += `
+                     <div class="d-flex justify-content-between align-items-center py-1 px-2 border-bottom PageItem hover-bg-gray ${isDraft ? 'opacity-75 bg-light' : ''}" style="padding-left: ${pl}px !important;" data-title="${item.title.toLowerCase()}">
+                         <div class="d-flex align-items-center" style="max-width: 65%; overflow:hidden;">
+                             <span class="badge ${typeBadge} me-2 rounded-1" style="font-size: 0.65rem; width: 50px; text-align:center;">${item.type}</span>
+                             <div class="text-truncate">
+                                 <div class="fw-semibold text-dark text-truncate" title="${item.title}">${item.title}</div>
+                                 <div class="small text-muted text-truncate" style="font-size: 0.75rem;">/${item.slug}/</div>
+                             </div>
+                         </div>
+                         <div class="d-flex gap-2 align-items-center">
+                             <select class="form-select form-select-sm py-0 status-select" style="height: 28px; width: 90px; font-size: 0.75rem;" data-id="${item.id}" onchange="updateStatus(this)">
+                                 <option value="publish" ${status === 'publish' ? 'selected' : ''}>Publish</option>
+                                 <option value="draft" ${status === 'draft' ? 'selected' : ''}>Draft</option>
+                             </select>
+
+                             <button class="btn btn-sm btn-icon btn-outline-secondary border-0 edit-btn"
+                                data-id="${item.id}"
+                                data-title="${titleSafe}"
+                                data-desc="${descSafe}"
+                                onclick="openEditModal(this)"
+                                title="Edit Title/Desc">
+                                 <i class="bx bx-edit"></i>
+                             </button>
+
+                             <button class="btn btn-sm btn-icon btn-label-danger border-0 delete-btn shadow-none" onclick="confirmDelete('${item.id}')" title="Delete Page">
+                                 <i class="bx bx-trash"></i>
+                             </button>
+                         </div>
+                     </div>
+                  `;
+                  if (item.children) html += buildHtml(item.children, level + 1);
+              });
+              return html;
+          };
+
+          pagesContainer.innerHTML = buildHtml(pages);
+     }
+
+     // Status Update
+     window.updateStatus = function(selectEl) {
+         const pid = selectEl.dataset.id;
+         const newStatus = selectEl.value;
+
+         // Visual feedback?
+         selectEl.disabled = true;
+
+         fetch("{% url 'seo_gen_ajax' project.id %}", {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf_token},
+            body: JSON.stringify({ action: 'update_page_details', page_id: pid, status: newStatus })
+        })
+        .then(r => r.json())
+        .then(res => {
+            selectEl.disabled = false;
+            if(res.success) {
+                // Determine if we should refresh list to reflect recursive changes visually?
+                // User said "whole state... need to draft". Backend does recursion.
+                // We should refresh list to show updated status for children.
+                refreshPageList();
+                // Show toast?
+            } else {
+                alert("Error updating status: " + res.error);
+                // Revert?
+            }
+        });
+     };
+
+     // Delete
+     window.confirmDelete = function(pid) {
+          if(confirm("Are you sure you want to delete this page and ALL its children? This cannot be undone.")) {
+             deletePage(pid);
+         }
+     };
+
+     function deletePage(pid) {
+        // Show loading state... we can just refresh list for now as list is fast enough or use blocking overlay
+        // Let's use simple approach
+        const btn = document.querySelector(`button[onclick="confirmDelete('${pid}')"]`);
+        if(btn) btn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i>';
+
+        fetch("{% url 'seo_gen_ajax' project.id %}", {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf_token},
+            body: JSON.stringify({ action: 'delete_page', page_id: pid })
+        })
+        .then(r => r.json())
+        .then(res => {
+            if(res.success) {
+                refreshPageList();
+            } else {
+                alert("Error: " + res.error);
+            }
+        });
+    }
+
+    // Edit Modal Logic
+    const editModal = new bootstrap.Modal(document.getElementById('editPageModal'));
+    const editForm = {
+        id: document.getElementById('edit-page-id'),
+        title: document.getElementById('edit-page-title'),
+        desc: document.getElementById('edit-page-desc')
+    };
+
+    window.openEditModal = function(btn) {
+        editForm.id.value = btn.dataset.id;
+        editForm.title.value = btn.dataset.title;
+        editForm.desc.value = btn.dataset.desc;
+        editModal.show();
+    };
+
+    window.savePageDetails = function() {
+        const pid = editForm.id.value;
+        const title = editForm.title.value;
+        const desc = editForm.desc.value;
+
+        // Disable button?
+
+        fetch("{% url 'seo_gen_ajax' project.id %}", {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf_token},
+            body: JSON.stringify({ action: 'update_page_details', page_id: pid, title: title, description: desc })
+        })
+        .then(r => r.json())
+        .then(res => {
+            if(res.success) {
+                editModal.hide();
+                refreshPageList();
+            } else {
+                alert("Error: " + res.error);
+            }
+        });
+    };
+
+    function deletePage(pid) {
+        // Show loading state on button
+        const btn = document.querySelector(`.delete-btn[data-id="${pid}"]`);
+        const originalHtml = btn ? btn.innerHTML : '';
+        if(btn) btn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i>';
+
+        fetch("{% url 'seo_gen_ajax' project.id %}", {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf_token},
+            body: JSON.stringify({ action: 'delete_page', page_id: pid })
+        })
+        .then(r => r.json())
+        .then(res => {
+            if(res.success) {
+                refreshPageList();
+                if(logOutput) logOutput.textContent += `\nDeleted page ID ${pid}.`;
+            } else {
+                alert("Error: " + res.error);
+                if(btn) btn.innerHTML = originalHtml;
+            }
+        });
+    }
+
+    // Client-side Page Search
+    if(pageSearchInput) {
+        pageSearchInput.addEventListener('keyup', function() {
+            const val = this.value.toLowerCase().trim();
+            document.querySelectorAll('.PageItem').forEach(el => {
+                const title = el.dataset.title;
+                el.style.display = (val === '' || title.includes(val)) ? 'flex' : 'none';
+            });
+        });
+    }
+
+    // Init
+     if(allStatesCheck.checked) statesSelect.dispatchEvent(new Event('change'));
+     refreshPageList();
+});
+</script>
+
 <style>
-    /* Basic styling for form inputs generated by django forms if needed */
-    input[type=text], input[type=password], input[type=number], textarea {
-        display: block;
-        width: 100%;
-        padding: 0.4375rem 0.875rem;
-        font-size: 0.9375rem;
-        font-weight: 400;
-        line-height: 1.53;
-        color: #697a8d;
-        background-color: #fff;
-        background-clip: padding-box;
-        border: 1px solid #d9dee3;
-        appearance: none;
-        border-radius: 0.375rem;
-        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    /* Premium UI Tweaks */
+    .nav-tabs .nav-link {
+        color: #566a7f;
+        border: none;
+        transition: all 0.2s;
+    }
+    .nav-tabs .nav-link:hover {
+        color: #696cff;
+        background: rgba(105, 108, 255, 0.05);
+    }
+    .nav-tabs .nav-link.active {
+        color: #696cff;
+        background: #fff;
+        border-bottom: 2px solid #696cff;
+    }
+    .nav-tabs .nav-link i {
+        font-size: 1.1em;
+        vertical-align: middle;
+        margin-top: -3px;
+    }
+
+    .form-select[multiple] {
+        overflow-y: auto;
+    }
+    .form-select option {
+        padding: 8px 12px;
+        border-bottom: 1px solid #f0f2f4;
+        cursor: pointer;
+    }
+    .form-select option:checked {
+        background-color: #e7e7ff !important;
+        color: #696cff;
+    }
+
+    .bg-label-primary {
+        background-color: #e7e7ff !important;
+        color: #696cff !important;
+    }
+
+    .hover-bg-gray:hover {
+        background-color: #f8f9fa;
+    }
+
+    /* Ensure tall selects don't break layout */
+    /* Ensure tall selects don't break layout */
+    #gen-states, #gen-counties, #gen-cities {
+        min-height: 120px;
+        max-height: 350px;
+    }
+
+    /* Fix for Extra Space: Prevent stretch */
+    .seo-manage-row > .col-12 {
+        align-self: flex-start !important;
+    }
+
+    .seo-tab-content {
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    .seo-gen-log {
+        overflow-y: auto;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        min-height: 100px;
+        max-height: 400px;
+    }
+
+    .seo-page-list {
+        min-height: 100px;
+        max-height: 700px;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+        .PageItem {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 0.5rem;
+            padding: 0.75rem 0.5rem !important;
+        }
+        .PageItem > div:first-child {
+            max-width: 100% !important;
+            width: 100%;
+        }
+        .PageItem > div:last-child {
+            width: 100%;
+            justify-content: space-between; /* Spread actions */
+        }
+
+        /* Make tabs scrollable horizontally */
+        .nav-tabs {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        .nav-tabs .nav-link {
+            padding: 0.75rem 1rem;
+        }
+
+        /* Stack content template tabs */
+        .nav-pills {
+            flex-direction: row !important;
+            overflow-x: auto;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .nav-pills .nav-link {
+            white-space: nowrap;
+            margin-bottom: 0 !important;
+            margin-right: 0.5rem;
+        }
     }
 </style>
 {% endblock %}

@@ -6,7 +6,7 @@
       <span class="app-brand-logo demo">
         {% include 'partials/logo.html'  %}
       </span>
-      <span class="app-brand-text demo menu-text fw-bold ms-2">{% get_theme_variables 'template_name' %}</span>
+      <span class="app-brand-text demo menu-text fw-bold ms-2">SEO Admin</span>
     </a>
 
     <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
@@ -57,9 +57,9 @@
     </li>
 
     <li class="menu-item {% if 'seo' in request.resolver_match.url_name %}active{% endif %}">
-      <a href="{% url 'project-list' %}" class="menu-link">
+      <a href="{% url 'seo-list' %}" class="menu-link">
         <i class="menu-icon icon-base bx bx-map-pin"></i>
-        <div class="text-truncate">Local Page Gen</div>
+        <div class="text-truncate">SEO Projects</div>
       </a>
     </li>
 

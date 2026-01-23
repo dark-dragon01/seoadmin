@@ -25,6 +25,7 @@
             <th>#</th>
             <th>Project</th>
             <th>Client</th>
+            <th>Dev Domain</th>
             <th>Status</th>
             <th>SEO Status</th>
             <th>Actions</th>
@@ -35,10 +36,15 @@
           <tr>
             <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
             <td>
-              <strong>{{ project.name }}</strong><br>
+              <strong><a href="{% url 'project-detail' project.pk %}">{{ project.name }}</a></strong><br>
               <small class="text-muted"><a href="{{ project.website_url }}" target="_blank">{{ project.website_url }}</a></small>
             </td>
             <td>{{ project.client_name }}</td>
+             <td>
+              {% if project.development_domain %}
+              <a href="{{ project.development_domain }}" target="_blank"><i class="bx bx-link-external"></i> Link</a>
+              {% else %}-{% endif %}
+            </td>
             <td>
               {% if project.status == 'active' %}
               <span class="badge bg-label-success">Active</span>
@@ -56,6 +62,9 @@
               {% endif %}
             </td>
             <td>
+              <a href="{% url 'project-detail' project.pk %}" class="btn btn-sm btn-icon btn-label-info shadow-sm me-1" data-bs-toggle="tooltip" title="View Details">
+                <i class="bx bx-show"></i>
+              </a>
               <a href="{% url 'seo_manage' project.pk %}" class="btn btn-sm btn-icon btn-label-primary shadow-sm" data-bs-toggle="tooltip" title="Manage SEO">
                 <i class="bx bx-map-pin"></i>
               </a>

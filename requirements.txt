@@ -8,3 +8,5 @@ typing-extensions==4.14.1
 whitenoise==6.9.0
 PyYAML
 Pillow
+pymysql
+python-slugify

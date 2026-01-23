@@ -30,9 +30,12 @@ class SEOConfigForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        # Add form-control to all fields
-        for field in self.fields:
-            self.fields[field].widget.attrs.update({'class': 'form-control'})
+        # Add form-control to all fields, except checkbox
+        for field_name, field in self.fields.items():
+            if isinstance(field.widget, forms.CheckboxInput):
+                field.widget.attrs.update({'class': 'form-check-input'})
+            else:
+                field.widget.attrs.update({'class': 'form-control'})
 
         # Parse existing content_template to populate virtual fields
         if self.instance and self.instance.content_template:

@@ -9,7 +9,6 @@ db:
   port: 3306
   user: aaaaaaaaaaa
 focuskw_meta_key: ''
-ping_google: false
 publish_status: publish
 root_page_id: 1111111111
 seo_plugin: rankmath
@@ -18,4 +17,5 @@ sitemap_chunk_size: 45000
 sitemap_dir: .
 state_slug_pattern: '{state_abbr}'
 table_prefix: wp_
-template_path: content.txt
+template_path: cardonation.drivingsuccessfullives.org__content.txt
+update_slugs: false

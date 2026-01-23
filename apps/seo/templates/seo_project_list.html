@@ -1,0 +1,76 @@
+{% extends layout_path %}
+{% load static %}
+
+{% block title %}SEO Projects Overview{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">SEO Projects Management</h5>
+    <a href="{% url 'project-create' %}?next=seo_manage" class="btn btn-primary">Add Project</a>
+  </div>
+
+  <div class="card-body">
+    <div class="table-responsive text-nowrap">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Website</th>
+            <th>SEO Status</th>
+            <th>Plugin</th>
+            <th>Sitemap Dir</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody class="table-border-bottom-0">
+          {% for project in projects %}
+          <tr>
+            <td>
+              <strong><a href="{% url 'project-detail' project.pk %}">{{ project.name }}</a></strong>
+            </td>
+            <td>
+               {% if project.website_url %}
+              <a href="{{ project.website_url }}" target="_blank"><i class="bx bx-link"></i> Link</a>
+              {% else %}-{% endif %}
+            </td>
+             <td>
+              {% if project.seo_status == 'completed' %}
+              <span class="badge bg-label-success">Completed</span>
+              {% elif project.seo_status == 'in_progress' %}
+              <span class="badge bg-label-info">In Progress</span>
+              {% else %}
+              <span class="badge bg-label-warning">Pending</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if project.seo_config %}
+                 <span class="badge bg-label-primary">{{ project.seo_config.seo_plugin|title }}</span>
+              {% else %}
+                 <span class="text-muted">Not Configured</span>
+              {% endif %}
+            </td>
+            <td>
+                {% if project.seo_config %}
+                 {{ project.seo_config.sitemap_dir }}
+              {% else %}
+                 -
+              {% endif %}
+            </td>
+            <td>
+              <a href="{% url 'seo_manage' project.pk %}" class="btn btn-sm btn-icon btn-label-primary shadow-sm" data-bs-toggle="tooltip" title="Manage SEO">
+                <i class="bx bx-map-pin"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center">No projects found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

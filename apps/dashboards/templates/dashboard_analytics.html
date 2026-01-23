@@ -7,7 +7,7 @@
 {% block content %}
 <div class="row">
   <!-- Total Projects -->
-  <div class="col-lg-6 col-md-12 col-6 mb-6">
+  <div class="col-lg-4 col-md-6 col-12 mb-4">
     <div class="card h-100">
       <div class="card-body">
         <div class="card-title d-flex align-items-start justify-content-between mb-4">
@@ -22,7 +22,7 @@
   </div>
 
   <!-- Active Projects -->
-  <div class="col-lg-6 col-md-12 col-6 mb-6">
+  <div class="col-lg-4 col-md-6 col-12 mb-4">
     <div class="card h-100">
       <div class="card-body">
         <div class="card-title d-flex align-items-start justify-content-between mb-4">
@@ -35,5 +35,57 @@
       </div>
     </div>
   </div>
+
+  <!-- SEO Configured -->
+  <div class="col-lg-4 col-md-12 col-12 mb-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="card-title d-flex align-items-start justify-content-between mb-4">
+          <div class="avatar flex-shrink-0">
+             <span class="avatar-initial rounded bg-label-info"><i class="bx bx-cog"></i></span>
+          </div>
+        </div>
+        <p class="mb-1">SEO Configured</p>
+        <h4 class="card-title mb-3">{{ seo_configured }}</h4>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Projects Table -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Recent Projects</h5>
+            </div>
+            <div class="table-responsive text-nowrap">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-border-bottom-0">
+                        {% for p in recent_projects %}
+                        <tr>
+                            <td><strong>{{ p.name }}</strong></td>
+                            <td><span class="badge bg-label-primary me-1">{{ p.status }}</span></td>
+                            <td>{{ p.created_at|date:"M d, Y" }}</td>
+                            <td>
+                                <a href="{% url 'seo_manage' p.id %}" class="btn btn-sm btn-outline-primary"><i class="bx bx-cog me-1"></i> Manage SEO</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center">No projects found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}

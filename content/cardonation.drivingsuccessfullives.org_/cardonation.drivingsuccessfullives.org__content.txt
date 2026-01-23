@@ -1,0 +1,50 @@
+[STATE]
+
+[SEO_TITLE]
+Buy Cars in {state}
+[/SEO_TITLE]
+
+[SEO_DESCRIPTION]
+Best cars in {state}
+[/SEO_DESCRIPTION]
+
+[CONTENT]
+Welcome to {state}. [STATE] {COUNTY_LINKS}
+[/CONTENT]
+
+[/STATE]
+
+
+[COUNTY]
+
+[SEO_TITLE]
+Buy Cars in {county}, {state}
+[/SEO_TITLE]
+
+[SEO_DESCRIPTION]
+Best cars in {county}
+[/SEO_DESCRIPTION]
+
+[CONTENT]
+Welcome to {county}. [COUNTY] {CITY_LINKS}
+[/CONTENT]
+
+[/COUNTY]
+
+
+[CITY]
+
+[SEO_TITLE]
+Buy Cars in {city}, {state}
+[/SEO_TITLE]
+
+[SEO_DESCRIPTION]
+Best cars in {city}
+[/SEO_DESCRIPTION]
+
+[CONTENT]
+Welcome to {city}. [CITY]
+[/CONTENT]
+
+[/CITY]
+

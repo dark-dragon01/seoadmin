@@ -22,7 +22,6 @@ class Project(models.Model):
     # Using FileField but allowing blank if they want to just paste a URL in feedback or similar.
     # User said "URL or file". I'll add both options or just a CharField for URL and FileField.
     ahrefs_report_url = models.URLField(blank=True, verbose_name="Ahrefs Report URL")
-    ahrefs_report_file = models.FileField(upload_to='reports/', blank=True, verbose_name="Ahrefs Report File")
 
     feedback = models.TextField(blank=True)
     image = models.ImageField(upload_to='project_images/', blank=True)
